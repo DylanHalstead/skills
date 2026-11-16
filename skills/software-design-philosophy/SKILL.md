@@ -21,23 +21,20 @@ owner and make dependencies visible.
 
 ## Deep modules
 
-Prefer modules with a simple interface and substantial hidden implementation.
-The interface is the complexity every caller must pay. A shallow wrapper that
-adds another name, signature, or lifecycle without hiding knowledge makes the
-system harder to understand.
+A module's interface is everything callers must know to use it correctly:
+inputs, guarantees, effects, failures, ordering, configuration, and relevant
+performance or resource constraints. Prefer substantial behavior behind a simple
+interface. Judge the knowledge callers need, not method count or file length.
 
 Pull complexity downward. Let the module that owns a concern handle its edge
 cases, defaults, and invariants rather than making every caller repeat them.
 Different layers should expose different abstractions. A layer that only
 forwards calls has not earned its boundary.
 
-Before extracting a module, compare it with keeping the operation and its
-private helpers together. Identify the knowledge, invariant, or substantial
-implementation complexity the new boundary would hide, and account for the
-navigation it adds. Multiple responsibilities or a long file alone do not
-establish the need for another module. Consider collapsing existing boundaries
-that only redistribute a cohesive operation without reducing what readers must
-understand.
+Before extracting a module, compare it with keeping the operation and private
+helpers together. Name what it hides and account for the navigation it adds. If
+removing a boundary loses no information hiding or invariant protection,
+consider collapsing it. File length alone does not justify extraction.
 
 Red flags:
 
@@ -53,15 +50,28 @@ Red flags:
 
 ## Information hiding
 
-Give each design decision one owner. Hide formats, protocols, ordering,
-configuration rules, and storage details behind the module that owns them. If
-two modules must change together because they share hidden knowledge, merge the
-responsibility or create one module that owns that knowledge.
+Organize modules around difficult or likely-to-change decisions they hide. Give
+each decision one owner. Shared knowledge of formats, protocols, configuration,
+or storage that forces coordinated changes signals a misplaced boundary.
 
-Design interfaces around the concept callers need, not the current
-implementation. Prefer the simplest somewhat-general interface that covers
-current uses. Avoid speculative generality and special-case methods that
-multiply with each new requirement.
+Design around the concept callers need. Prefer the simplest somewhat-general
+interface that covers current uses. Avoid speculative generality and multiplying
+special-case methods. Introduce an interface type or adapter only when it serves
+a required substitution or hides meaningful complexity; define it around the
+consumer's collaboration instead of mirroring the provider.
+
+### Observable behavior
+
+Hyrum's Law:
+
+> With a sufficient number of users of an API, it does not matter what you
+> promise in the contract: all observable behaviors of your system will be
+> depended on by somebody.
+
+Before changing established behavior, inspect consumers for dependencies on
+ordering, error details, timing, or mutation, even when undocumented. Choose
+compatibility or coordinated migration based on who must change. For unshipped
+interfaces whose callers can change together, replace the old form directly.
 
 ## Errors and invariants
 
@@ -99,11 +109,12 @@ more complex design.
 
 ## Design process
 
-Scale design work to risk. For a new or changed boundary, sketch the caller's
-contract before choosing internals: inputs, guarantees, observable effects, and
-failure behavior. Clarify completion and resource ownership when relevant. Use a
-signature or a short interaction example; it need not become source comments or
-a saved document.
+Scale design work to risk. For a material new or changed interface, exercise the
+proposed contract from the caller's side before implementing it. Use existing
+callers and tests where they establish the contract; otherwise sketch realistic
+caller code. Include a failure or lifecycle case when it could change the
+design. Check for repeated setup, branching, cleanup, or remembered call
+sequences, and clarify completion and resource ownership when relevant.
 
 Before refining a material design, identify the assumption most likely to
 invalidate it. Check it with the smallest useful investigation: existing code, a
@@ -111,28 +122,14 @@ focused test or experiment, or authoritative documentation. State any unverified
 assumption that affects the recommendation.
 
 For a material boundary or abstraction, compare a second design built around a
-different constraint when a viable alternative exists. Judge how each option
-affects amplification, load, and unknown unknowns. If only one design is viable,
-explain which constraints eliminate the alternatives. For a local mechanical
-change, follow the established design without manufacturing alternatives.
+different constraint when a viable alternative exists. Use enough interface and
+caller detail to explain the difference in hidden knowledge and caller burden.
+Check a plausible internal change and implementation feasibility where they
+could distinguish the options. If only one design is viable, explain which
+constraints eliminate the alternatives. Follow the established design for
+mechanical changes without manufacturing alternatives.
 
-Prefer strategic improvements that reduce complexity inside the requested scope.
-Do not turn “leave it better” into unrelated cleanup. A broad structural problem
-belongs in a separate refactor.
-
-For a proposed design change, identify the current complexity, explain how the
-change reduces it, and state the main trade-off.
-
-## Review questions
-
-1. Is the interface much simpler than the implementation it hides?
-2. Does each important decision have one owner?
-3. Can the implementation change without forcing caller changes?
-4. Does each layer expose a distinct abstraction?
-5. Are defaults and hard cases handled below the interface?
-6. Do comments preserve intent rather than narrate code?
-7. Does the design reduce total complexity rather than move it elsewhere?
-
-Name a red flag only when you can show its concrete cost. Explain what must
-change together, what knowledge leaks, or what a caller must understand that the
-module should hide.
+Keep improvements inside the requested scope. Explain the current complexity,
+how the design reduces it, and its main trade-off. Report a red flag only with
+its concrete cost: coordinated edits, leaked knowledge, or work callers must
+repeat.
