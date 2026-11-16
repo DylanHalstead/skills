@@ -91,21 +91,20 @@ cohesive operation merely to make each helper pure.
 
 ## Comments as design documentation
 
-Write no comment by default. Add one only when a reader would otherwise misuse
-the code, change it unsafely, or need to trace other code to understand it.
+Write no comment by default. Add one only when readers need information to use
+or change the code safely, or to understand difficult logic that clearer code
+cannot adequately express.
 
-Interface comments tell callers what they cannot learn from the signature:
-contracts, guarantees, side effects, units, ordering, limits, and edge cases.
-Lead with the abstraction, what a caller gets, before input rules and edge
-cases; describe behavior, not the implementation or guarantees it lacks.
-Implementation comments explain why: rationale, invariants, assumptions, and
-non-obvious trade-offs. Do not restate code. Check that each comment holds on
-every path it describes.
+Interface comments describe the caller contract beyond the signature, including
+units and edge cases. Lead with what the caller gets before input rules;
+describe behavior without exposing internals. Implementation comments explain
+rationale, invariants, assumptions, and non-obvious trade-offs. Do not restate
+code. Check that each comment holds on every path it describes.
 
-A comment must make sense to a future reader with no task, review, or plan
-context. Record the code-level reason itself. When choosing a deliberate
-simplification with a known ceiling, state the ceiling and what would force a
-more complex design.
+A review discussion or correction does not by itself justify a comment. State
+the lasting reason directly, without task or review history. When choosing a
+deliberate simplification with a known ceiling, state the ceiling and what would
+force a more complex design.
 
 ## Design process
 
