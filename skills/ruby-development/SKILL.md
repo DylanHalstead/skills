@@ -72,3 +72,43 @@ and evaluation order visible.
 Run focused tests and the configured formatter/linter using the project runtime.
 Expand checks when shared behavior changes. Report checks that could not run and
 their prerequisites; do not infer success from unexecuted tests.
+
+### Readable tests
+
+Keep each test's scenario, action, and expected result easy to see. Prefer a
+little duplication over helpers, inherited setup, or parameter tables that force
+readers to reconstruct the behavior elsewhere. Extract shared setup or
+assertions only when the abstraction makes the tests easier to understand. Name
+tests for the behavior they protect; parameterized failures should identify the
+failing input as well as the expected outcome.
+
+Keep examples independent and deterministic. Create only the data the scenario
+needs, persist it only when exercising persistence, and isolate external I/O at
+the boundary. Use fixed inputs for regression cases; randomized testing needs
+reproducible failures rather than incidental random factory values.
+
+### When using RSpec
+
+- Use `describe` for the method or feature, `context "when ..."` (or `with` /
+  `without`) for a meaningful condition, and `it` for the observable result.
+  Keep nesting shallow enough that setup and expectations remain easy to trace.
+- Prefer explicit contexts and examples for distinct scenarios. Parameterization
+  fits uniform input variations when the cases, expectations, and failure output
+  stay clear; avoid branches in the test body that select different behaviors.
+- Consider `shared_examples` when multiple examples exercise a named, shared
+  contract. Keep its dependencies and parameters small and visible. Explicit
+  `it_behaves_like` calls can make the cases and documentation output clearer
+  than a generated loop, but do not introduce shared examples just to remove a
+  few repeated lines.
+- Use locals for example-specific setup and inline constants that need no alias.
+  Use `let` when memoized setup is shared or varies meaningfully by context, not
+  for every value. Remember that `let` is lazy; use `let!` or an explicit setup
+  step when state must exist before the action under test.
+- Keep related assertions for one result together; `aggregate_failures` can
+  report independent mismatches without hiding later checks behind the first
+  failure. Split examples when they exercise different behaviors.
+
+Further reading (optional): [RSpec Style Guide](https://rspec.rubystyle.guide/),
+[RSpec shared examples](https://rspec.info/features/3-13/rspec-core/example-groups/shared-examples/),
+and
+[thoughtbot on testing trade-offs](https://thoughtbot.com/blog/a-journey-towards-better-testing-practices).
