@@ -83,11 +83,12 @@ callers.
 Keep invariants close to the state they govern. Expose operations that preserve
 the invariant rather than mutable parts callers must coordinate correctly.
 
-For stateful behavior, make state transitions and the order of effects easy to
-follow. Separate computation from external effects when that clarifies the flow.
-Keep ordering-sensitive updates in the operation that owns the invariant, rather
-than across helpers callers must invoke in a remembered sequence. Do not split a
-cohesive operation merely to make each helper pure.
+For stateful behavior, make transitions and the order of effects easy to follow.
+Keep updates that must happen together or in a particular order in the operation
+that owns the invariant. For concurrent access, trace one competing read or
+write to check whether it can observe or leave invalid state. Separate
+computation from external effects when it clarifies the flow without splitting a
+cohesive update.
 
 ## Comments as design documentation
 
@@ -123,10 +124,11 @@ assumption that affects the recommendation.
 For a material boundary or abstraction, compare a second design built around a
 different constraint when a viable alternative exists. Use enough interface and
 caller detail to explain the difference in hidden knowledge and caller burden.
-Check a plausible internal change and implementation feasibility where they
-could distinguish the options. If only one design is viable, explain which
-constraints eliminate the alternatives. Follow the established design for
-mechanical changes without manufacturing alternatives.
+Check how each option handles a plausible change and whether it is feasible to
+implement. When you can foresee a change that would justify a more complex
+design you decided to defer, name it. If only one design is viable, explain the
+constraint that rules out the alternatives. For mechanical changes, follow the
+established design.
 
 Keep improvements inside the requested scope. Explain the current complexity,
 how the design reduces it, and its main trade-off. Report a red flag only with
