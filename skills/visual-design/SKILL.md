@@ -94,7 +94,10 @@ For an open direction, bring a grounded recommendation and the closest
 meaningful alternative when one exists. Compare a real trade-off, such as
 artifact-led versus narrative-led composition, rather than recoloring the same
 template. Do not manufacture alternatives for a precise brief or settled local
-adjustment.
+adjustment. Read
+[Explore an unsettled composition](references/concept-exploration.md) when the
+obvious arrangement feels interchangeable and the brief leaves room for a
+different organizing idea.
 
 Use the smallest useful description, sketch, or representative composition to
 make the proposal assessable. Address the choices that distinguish it:
@@ -144,6 +147,10 @@ heroes, gradients, system fonts, serif type, and familiar palettes can fit a
 brief. Ask whether they carry this content or substitute for understanding it.
 Do not ban colors, fonts, punctuation, or layouts merely because models often
 use them. Do not replace one generic template with a mandatory novelty template.
+When asked to critique or refine an existing screen that looks generic or
+AI-made, read
+[Critique a generic-looking screen](references/existing-screen-critique.md) to
+separate local polish from a change in direction.
 
 Keep these checks tied to the requested surface:
 
@@ -151,8 +158,8 @@ Keep these checks tied to the requested surface:
   or only through a decorative skin?
 - What makes it specific to this subject? Would changing the name and accent
   leave an equally plausible page for any competitor?
-- Does the emphasis match the visitor's purpose? Do ornament or effects compete
-  with evidence, reading, or repeated work?
+- Does emphasis support the visitor's purpose, or does the surrounding interface
+  compete with the product, its evidence, or the task at hand?
 - Are repeated sections useful repetition, or evidence that one layout was
   applied regardless of each section's job?
 - Do imagery and copy carry supplied truth? Do not fabricate testimonials,
