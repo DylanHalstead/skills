@@ -23,6 +23,14 @@ time, on the server, and in the browser. Check installed versions before using
 an API. Keep repository-specific package boundaries, filenames, and test
 commands local.
 
+When choosing an unfamiliar browser API, investigating a browser-specific
+workaround, or checking whether a native feature can replace a dependency, read
+the relevant
+[Modern Web Guidance guide](https://github.com/GoogleChrome/modern-web-guidance#the-full-list)
+if available. Verify the specific feature against current browser compatibility
+data and the project's support targets. Use the guide as a reference, not as
+permission to replace a working implementation or expand the requested scope.
+
 Read applicable `DESIGN.md` guidance when the change affects the rendered
 surface, including a shared or brand owner named by project instructions. Use it
 for design intent and the existing styling system for implementation. Surface
@@ -119,9 +127,15 @@ behavior.
 Use the existing tokens, utilities, and primitives. Keep repeated treatments in
 their styling owner rather than copying class strings across surfaces. Respect
 the project's class-merging behavior; class-string order alone does not
-determine which CSS rule wins. Choose links for navigation and buttons for
-actions. Prefer native controls when they provide the required keyboard, focus,
-and form behavior.
+determine which CSS rule wins. For new styles, choose the simplest modern CSS
+that fits the project's conventions and browser support. Modernize existing CSS
+only when requested or necessary for the requested change; leave unrelated
+styles alone. Read [CSS decisions and review](references/css-decisions.md) when
+cascade precedence, browser compatibility, responsive layout mechanics, or
+stylesheet modernization affects the result.
+
+Choose links for navigation and buttons for actions. Prefer native controls when
+they provide the required keyboard, focus, and form behavior.
 
 Check container width, long content, wrapping, and overflow, not just viewport
 breakpoints. Preserve focus visibility, labels, disabled behavior,
