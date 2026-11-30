@@ -22,6 +22,14 @@ When guidance conflicts, follow this order:
 
 Safety rules and explicit user authorization remain global constraints.
 
+For a material change, read two or three comparable implementations to learn the
+local pattern. For a small or mechanical change, inspect only enough nearby code
+to establish the convention. Name representative files when the pattern supports
+a design decision. Check that their assumptions and resource ownership apply to
+the current contract. Carry over the rationale; do not copy an API shape or
+layer that the current work does not need. Flag conflicting project guidance
+rather than propagating a known retired pattern.
+
 ## Use the repository's skills
 
 Load each available repository skill whose description covers a concern in
@@ -36,21 +44,11 @@ Keep findings clean:
   specialized guidance that materially affected the judgment. This does not
   require creating a separate artifact.
 
-For a material change, read two or three comparable implementations to learn the
-local pattern. For a small or mechanical change, inspect only enough nearby code
-to establish the convention. Name representative files when the pattern supports
-a design decision. Do not call a generic best practice an improvement when it
-fights a sound local convention. Verify that a comparable implementation's
-assumptions and resource ownership apply to this task. Carry over the rationale,
-not incidental API shapes or layers; choose the structure for the current
-contract. Flag conflicting project guidance rather than propagating a known
-retired pattern.
-
 Read these companion skills in full when their conditions apply:
 
-- **`software-design-philosophy`**: substantial feature work, structural
-  refactors, or designing, changing, or reviewing module boundaries, APIs,
-  abstractions, or architecture. Fallback path:
+- **`software-design-philosophy`**: structural refactors or material decisions
+  about APIs, module boundaries, abstractions, or architecture, including when
+  reviewing those decisions. Fallback path:
   `../software-design-philosophy/SKILL.md`.
 - **`domain-driven-design`**: designing, changing, or reviewing business rules,
   invariants, model boundaries, or service boundaries. Skip scripts,
@@ -71,10 +69,10 @@ unrelated cleanup into the change. Remove imports, variables, and functions that
 your change makes dead; report pre-existing dead code instead of expanding the
 diff.
 
-For a fix or behavior-preserving refactor, identify the observable change the
-request requires. Preserve other callers' behavior, including writes, enqueue
-timing, errors, and responses. Explain a deliberate deviation before expanding
-the change.
+For a fix, identify the observable behavior that should change. For a refactor,
+identify the behavior that must stay the same. Preserve callers' existing
+contracts outside the requested change, including writes, enqueue timing,
+errors, and responses. Explain a deliberate deviation before expanding scope.
 
 Add an abstraction only when it enforces an invariant, hides non-obvious
 complexity, or removes duplication callers would otherwise get wrong. Prefer a
