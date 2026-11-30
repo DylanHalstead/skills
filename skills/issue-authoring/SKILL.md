@@ -1,6 +1,6 @@
 ---
 name: issue-authoring
-description: "Investigate and distill context into clear bugs, feature requests, and engineering tasks. Use when drafting or refining tracker issues, defining verifiable outcomes, or splitting work into related issues and milestones. Follow the user's preference for concise descriptions and standalone tasks across Linear, GitHub, and other trackers. Not for implementing the work or writing PR descriptions."
+description: "Draft or refine tracker issues for bugs, features, and engineering tasks. Use when turning findings into tickets, defining ticket acceptance criteria, or splitting work into independently deliverable issues and milestones in Linear, GitHub, or other trackers. Not for implementing the work or writing PR descriptions."
 ---
 
 # Issue authoring
@@ -22,22 +22,16 @@ details where available. Keep suspected causes separate from verified facts.
 Define what would demonstrate completion. Ask about decisions that materially
 change the work; leave routine implementation choices to the implementer.
 
-## Writing
+## Write the issue
 
-Use an action-oriented title. Start the description with the system or workflow
-that owns the behavior, what it does today, and the requested change and reason.
-Put context needed to understand the task before implementation details or
-references. For operational tasks, identify the affected population and intended
-outcome. Include only the setup the reader needs; do not force every issue into
-a fixed template. A short paragraph is often enough. Add bullets for distinct
-requirements and examples or code when exact behavior matters.
+Use an action-oriented title. For a change to existing behavior, name the
+workflow and explain what happens now, what should change, and why. For a new
+capability, start with who needs it and what they need to do. For operational
+work, name the affected population and intended outcome.
 
-Less is more. Use headings only when they help the reader follow the content.
-Cut repetition, generic engineering advice, and sections that add ceremony.
-Leave routine implementation choices to the person doing the work. Select the
-details each ticket needs rather than transcribing all the source notes. Put
-shared context at the project or milestone level; repeat it only where needed to
-understand or safely carry out a ticket.
+Put essential context before implementation details or links. A short paragraph
+is often enough. Use headings or bullets when they help separate distinct
+requirements, and an example when it makes the expected behavior clearer.
 
 Keep necessary contracts, existing behavior to preserve, and concrete risks or
 rollout constraints. Keep each constraint scoped to the operation it applies to.
@@ -52,7 +46,7 @@ Use established context and read existing material before changing it. Preserve
 useful decisions and links. Link shared context rather than copying it into
 every ticket, while keeping each ticket's requested change understandable.
 
-## Organization
+## Split and link the work
 
 Use the smallest useful set of tickets. Keep work together when it can ship as
 one change; separate implementation steps alone do not justify a split. Split at
