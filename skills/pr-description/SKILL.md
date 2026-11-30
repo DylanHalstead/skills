@@ -18,10 +18,10 @@ template has an explicit structure, preserve its headings, order, required
 markers, and checklists. Apply this skill within that structure instead of
 replacing it.
 
-Inspect Git or GitHub only to fill gaps or verify material claims. Read the full
-branch diff when the session did not produce the work, the scope is unclear or
-stale, later commits materially changed it, or the user asks for a full refresh.
-Otherwise, prefer targeted checks of the facts the description relies on.
+Check Git or GitHub to fill gaps or verify material claims. Read the full branch
+diff when drafting or refreshing the whole description and the scope is unclear,
+stale, or materially changed, or when the user asks for a full review. For a
+title or wording edit, inspect only the evidence needed for that edit.
 
 Do not invent motivation. Ask the user when the reason for the change cannot be
 established from the conversation, issue, commits, or repository context.
@@ -118,7 +118,7 @@ that the author knows and the reviewer needs.
 
 ## Final pass
 
-Before publishing or updating the description, check:
+Before returning a draft or publishing a change, use the checks that apply:
 
 1. Can the reviewer understand the change's intent and scope before reading the
    diff?
