@@ -19,10 +19,11 @@ styling architecture; these checks do not authorize a migration.
   viewport-driven behavior such as switching the page shell's navigation. Use
   ordinary flow or intrinsic sizing when no breakpoint is needed.
 - Check the cascade at its owners: entry stylesheet, vendor styles, shared
-  tokens, and component rules. Use the existing layer order if present. Moving a
-  rule into a layer changes its priority against unlayered declarations even
-  when the selector and value stay the same. Trace the competing rules before
-  changing layer membership; do not add specificity to compensate blindly.
+  tokens, and component rules. Follow the existing layer order. Within the same
+  origin and context, normal unlayered declarations beat normal layered ones;
+  later layers beat earlier layers. For `!important`, both comparisons reverse.
+  Trace competing rules before changing layer membership: moving a declaration
+  can change the winner without changing its selector or value.
 
 ## Modernize within scope
 
