@@ -1,4 +1,4 @@
-# Critique a generic-looking screen
+# Critique an existing screen
 
 Inspect the rendered screen if available. Identify where the screen loses its
 specificity or makes the task harder. Pair each observation with its effect and

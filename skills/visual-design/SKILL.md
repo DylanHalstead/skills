@@ -99,8 +99,8 @@ artifact-led versus narrative-led composition, rather than recoloring the same
 template. Do not manufacture alternatives for a precise brief or settled local
 adjustment. Read
 [Explore an unsettled composition](references/concept-exploration.md) when the
-obvious arrangement feels interchangeable and the brief leaves room for a
-different organizing idea.
+brief leaves room to change what leads or how the content is organized, and that
+choice affects what the visitor notices or does.
 
 Use the smallest useful description, sketch, or representative composition to
 make the proposal assessable. Address the choices that distinguish it:
@@ -145,15 +145,14 @@ routine details already specified.
 
 ## Apply and critique the direction
 
-Evaluate common patterns as choices, not prohibited shapes. Cards, centered
-heroes, gradients, system fonts, serif type, and familiar palettes can fit a
-brief. Ask whether they carry this content or substitute for understanding it.
-Do not ban colors, fonts, punctuation, or layouts merely because models often
-use them. Do not replace one generic template with a mandatory novelty template.
-When asked to critique or refine an existing screen that looks generic or
-AI-made, read
-[Critique a generic-looking screen](references/existing-screen-critique.md) to
-separate local polish from a change in direction.
+Judge familiar patterns by what they do for this content. A repeated layout can
+make plans easy to compare or give unequal ideas the same visual weight. Keep it
+when it helps the visitor.
+
+When critiquing an existing screen's emphasis, composition, or use of product
+evidence, read
+[Critique an existing screen](references/existing-screen-critique.md) to decide
+whether the screen needs a local correction or a change in direction.
 
 Keep these checks tied to the requested surface:
 
