@@ -5,55 +5,28 @@ description: "Design, refine, and review usable interfaces through feature-first
 
 # User interface design
 
-Start with what the user needs to do and see. Establish hierarchy and grouping
-before choosing decorative details. Use this guidance for design discussions,
-implementation, and review.
+Start with what users need to find, understand, and do. Define visible behavior
+within the agreed design, leaving implementation choices to the code that owns
+them.
 
-Own UI fundamentals and observable interaction decisions: what users notice,
-understand, can find, can do, and can recover from. Apply the agreed visual
-language without inventing a replacement identity. Specify behavior without
-prescribing state storage, router APIs, event handling, hydration, or framework
-architecture.
-
-Load companions from the available skills list and read their `SKILL.md` when
-their concerns apply. If unlisted, resolve the fallback relative to this skill:
-
-- **`visual-design`** (`../visual-design/SKILL.md`): when the request develops,
-  compares, replaces, or critiques art direction, expressive composition, or
-  visual identity. A local readability, spacing, navigation, or form-state fix
-  within an agreed system does not need it.
-- **`frontend-development`** (`../frontend-development/SKILL.md`): when building
-  or reviewing implementation. It owns components, state, routing, events,
-  runtime motion, and browser behavior. A runtime-only fix with an agreed
-  interface does not require reopening its design.
-
-If a required companion is unavailable, ask for its location and continue
-independent work.
+Load **`visual-design`** (`../visual-design/SKILL.md`) when art direction,
+expressive composition, or identity is in scope. Load **`frontend-development`**
+(`../frontend-development/SKILL.md`) when building or reviewing implementation.
+Use the advertised `SKILL.md` or the fallback relative to this skill. If a
+required companion is missing, ask for it and continue independent work.
 
 ## Project intent: DESIGN.md
 
-Before UI work, find and read the applicable `DESIGN.md` in full. Look at the
-repository root, the target app or package, and then `docs/DESIGN.md` or
-`.design/DESIGN.md`. Follow project instructions to a shared or brand package
-when it owns design intent for the surface. Read root and scoped guidance when
-both exist; use explicit scope to resolve overrides. Ask about conflicting
-requirements that affect the requested surface.
+Read the applicable `DESIGN.md` in full before making UI decisions. Check the
+repository root, target app or package, `docs/DESIGN.md`, `.design/DESIGN.md`,
+and any shared design owner named by project instructions. Apply root and scoped
+guidance where each governs.
 
-Treat `DESIGN.md` as the source of truth for the product's design: palette,
-typography, spacing, components, radius, elevation, personality, and copy tone.
-Its decisions override this skill's defaults. Do not swap them for preferred
-styles or silently revise the document. Safety, accessibility, and explicit user
-authorization still apply; surface a conflict rather than implementing an unsafe
-requirement.
-
-Read existing components to understand how to work on the requested surface, not
-to redefine design intent. Do not audit Tailwind classes or tokens against
-`DESIGN.md` unless asked. If a mismatch encountered during the work affects the
-result, mention it briefly and use the documented intent for the requested
-change. Do not reconcile unrelated drift or create a second design system.
-
-If no `DESIGN.md` exists, use established project conventions before these
-defaults. Do not require a new document or write one without authorization.
+Follow documented intent over existing component styles and this skill's design
+defaults. If there is no document, use established project conventions. Safety,
+accessibility, and the limits of user authorization still apply. Explain any
+conflict and do not implement the conflicting guidance as written. Leave
+unrelated drift and document edits alone unless requested.
 
 ## Work through the design
 
@@ -78,9 +51,10 @@ task and leave settled decisions alone.
    guidance is missing, establish only the tokens needed for this surface.
    Refine hierarchy, grouping, type, color, and elevation where they affect the
    task; load supporting references only for those concerns.
-5. **Check the result.** Review the applicable criteria below. When implementing
-   a change, inspect the rendered result and rerun the affected task, including
-   any recovery path the change touches.
+5. **Check the result.** When implementing a change, inspect the rendered
+   hierarchy, content, and states at relevant sizes. Rerun the affected task and
+   recovery paths, including keyboard use where applicable. Source alone cannot
+   verify rendered contrast, layout, or interaction.
 
 ## Design defaults
 
@@ -107,13 +81,11 @@ are usability defaults, not a prescribed visual identity.
 
 - Use a consistent type scale and a limited set of font families and weights.
   Tune line-height for the font and line length; headings generally need tighter
-  leading than body text. Read [Typography](references/typography.md) when
-  establishing these treatments.
+  leading than body text.
 - Define a fixed palette before assigning shades across components. Tune it in
   context rather than deriving new shades independently at each call site.
 - Keep font choice, corner radius, color temperature, and copy tone consistent
-  with the established or agreed personality. Developing a materially different
-  direction belongs to `visual-design`, not a local UI refinement.
+  with the agreed personality.
 
 ### Interaction and language
 
@@ -146,8 +118,9 @@ are usability defaults, not a prescribed visual identity.
 
 ## Supporting references
 
-Read only the references needed for the request. Paths are relative to this
-skill's directory; use the available file-reading tool.
+Read only the references that apply to the task. For interaction and
+accessibility, start at the relevant section and follow related states or
+controls when they affect the same task.
 
 | Condition                                                                                       | Reference                                                                |
 | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
@@ -159,21 +132,3 @@ skill's directory; use the available file-reading tool.
 | Elevation, images, icons, corner treatment, or visual finish                                    | [Depth, media, and finish](references/depth-media-finish.md)             |
 | Action wording, forms, recovery, navigation behavior, gestures, motion, or accessibility checks | [Interaction and accessibility](references/interaction-accessibility.md) |
 | Charts, data tables, or dashboard composition                                                   | [Data visualization](references/data-visualization.md)                   |
-
-## Design checks
-
-Check what applies to the requested surface:
-
-- The proposal follows `DESIGN.md`, or established conventions when it is
-  absent.
-- The primary task and data remain clear without decorative color.
-- Grouping and density support the task; text and controls remain usable.
-- Type, spacing, radius, palette, and elevation follow coherent systems.
-- Representative content and applicable empty/error/loading states fit.
-- Navigation labels and organization support finding the task's starting point.
-- Action wording, recovery, and navigation behavior support completing the task
-  without prescribing unrelated implementation choices.
-- Semantics, contrast, keyboard focus, and responsive behavior support the user.
-
-Source inspection alone does not establish rendered contrast, layout, or
-interaction behavior.
