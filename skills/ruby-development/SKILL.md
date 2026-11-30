@@ -39,11 +39,12 @@ not load it for plain Ruby scripts or libraries that do not use Rails.
 - Preserve the owning method's failure contract: a boolean result, a value, or
   an exception are different interfaces. Rescue errors you can handle at that
   boundary; do not turn a failed write or external operation into success.
-- Do not return `nil` for a failed or empty lookup. Return an empty value or a
-  result object, such as a `Data` with `status`, `body`, and `success?`, when
-  callers branch or degrade; raise when the usual caller should stop, such as a
-  retrying job. Add a custom exception class only when a caller handles it
-  differently.
+- Distinguish a successful lookup with no match from a failed retrieval. Keep
+  `nil` when it means absence under the single-record lookup's contract; return
+  an empty collection when a collection query succeeds with no matches. Use an
+  explicit result when callers need to branch on failure, or raise when they
+  should stop or retry. Add a custom exception class only when a caller handles
+  it differently.
 - Check mutation and object ownership before using bang methods or sharing
   arrays/hashes. A method's `!` suffix signals a more dangerous counterpart, not
   one universal guarantee about mutation or exceptions.
