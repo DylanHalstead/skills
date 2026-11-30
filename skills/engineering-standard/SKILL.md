@@ -5,9 +5,7 @@ description: "Applies the house engineering standard to software work: repositor
 
 # Engineering standard
 
-Apply this whenever you design, write, or judge code. Scale the process to the
-task's uncertainty and risk. A mechanical change needs local context and a
-focused check; a material design needs alternatives and broader verification.
+Scale investigation and verification to the task's uncertainty and risk.
 
 ## Conventions
 
@@ -22,29 +20,17 @@ When guidance conflicts, follow this order:
 
 Safety rules and explicit user authorization remain global constraints.
 
-For a material change, read two or three comparable implementations to learn the
-local pattern. For a small or mechanical change, inspect only enough nearby code
-to establish the convention. Name representative files when the pattern supports
-a design decision. Check that their assumptions and resource ownership apply to
-the current contract. Carry over the rationale; do not copy an API shape or
-layer that the current work does not need. Flag conflicting project guidance
-rather than propagating a known retired pattern.
+For a material change, read two or three comparable implementations. For a small
+change, inspect enough nearby code to establish the convention. Check that the
+existing pattern fits the new contract and cite it when it supports the choice.
+Surface conflicting guidance instead of copying a retired pattern.
 
 ## Use the repository's skills
 
-Load each available repository skill whose description covers a concern in
-scope. Defer to the skill that owns that concern instead of restating its rules
-through this standard.
+Read the full guidance for each relevant skill. Report overlapping findings
+once, and name specialized guidance only when it affected the decision.
 
-Keep findings clean:
-
-- **One finding, one owner.** Report an overlapping concern once under the skill
-  that best owns it.
-- **Name what mattered.** When recording a review or design decision, identify
-  specialized guidance that materially affected the judgment. This does not
-  require creating a separate artifact.
-
-Read these companion skills in full when their conditions apply:
+Use these companions as applicable:
 
 - **`software-design-philosophy`**: structural refactors or material decisions
   about APIs, module boundaries, abstractions, or architecture, including when
@@ -55,11 +41,8 @@ Read these companion skills in full when their conditions apply:
   infrastructure glue, and CRUD with no meaningful domain invariant. Fallback
   path: `../domain-driven-design/SKILL.md`.
 
-Find each skill in the available skills list and read its advertised `SKILL.md`
-path; its description alone is not the guidance. If it is not listed, resolve
-its fallback path relative to this skill's directory, not the working directory.
-If neither location is available, ask for the skill's location before proceeding
-with work that requires it. Continue independent work.
+Use the advertised `SKILL.md`, or resolve the fallback relative to this skill.
+If neither is available, ask for its location and continue independent work.
 
 ## Scope and design
 
@@ -74,48 +57,28 @@ identify the behavior that must stay the same. Preserve callers' existing
 contracts outside the requested change, including writes, enqueue timing,
 errors, and responses. Explain a deliberate deviation before expanding scope.
 
-Add an abstraction only when it enforces an invariant, hides non-obvious
-complexity, or removes duplication callers would otherwise get wrong. Prefer a
-simple interface over a simple implementation and keep side effects visible in
-names and orchestration.
+Prefer familiar code with explicit data flow and visible side effects. Add an
+abstraction when it protects an invariant, hides complexity, or removes
+knowledge callers would otherwise have to repeat. Name values for their
+concepts; distinguish representations when they coexist.
 
-Before finalizing, check new code, tests, and prose against the supported
-contract, not just the motivating example or investigation. Preserve relevant
-regression cases and non-obvious rationale; omit rejected hypotheses and
-incidental history. Put operational instructions in their owning documentation.
-Detailed comment criteria belong to the design skill. Test the contract the code
-owns, not guarantees the language or framework already provides, such as value
-equality, immutability, or missing-argument errors.
+Check the supported contract beyond the example that motivated the change. Test
+what the code owns rather than guarantees of the language or framework. Keep
+regression cases, operational instructions, and non-obvious rationale at their
+owning boundary; leave investigation history out of the result.
 
-## Quality bars
+## Performance and delivery
 
-Hold changed code to all four. When they conflict, state the trade-off.
+Check what changes as data volume and concurrency grow: repeated scans or
+queries, unbounded buffers, missing pagination or backpressure, and shared
+state. Support performance claims with a round trip, allocation, scan, lock, or
+measurement. Do not trade clarity for an unmeasured speedup. Trace the complete
+operation, including work before batching, queue payloads, concurrency across
+workers, and downstream completion. A local limit or successful enqueue does not
+establish a system-wide guarantee.
 
-- **Readable:** Make code obvious on a first read. Use precise names, explicit
-  data flow, and early returns over deep nesting. Avoid clever code without a
-  comment that earns it.
-- **Idiomatic:** Follow this codebase and its language rather than translating
-  patterns from another ecosystem. Prefer the standard library and platform
-  constructs already in use.
-- **Performant:** Avoid needless allocation, repeated work, and avoidable I/O.
-  Run independent work concurrently when it serves the workload, with explicit
-  ownership, resource limits, and completion handling. Match data structures to
-  access patterns.
-- **Scalable:** Check behavior as input, data volume, and concurrency grow. Look
-  for accidental quadratic scans, unbounded caches and buffers, N+1 queries,
-  missing pagination or backpressure, and unsafe shared state.
-
-Name values for their concepts; distinguish representations when they coexist.
-Use domain terms in orchestration and precise platform terms at infrastructure
-boundaries. Add qualifiers only to resolve ambiguity in the current scope. If a
-name needs its producer to explain it, consider making it more specific.
-
-Performance claims need evidence. Point to a round trip, allocation, scan, lock,
-or measurement. Do not sacrifice clarity for an unmeasured hot path. Trace the
-complete operation: work before batching, serialized queue arguments,
-concurrency across workers as well as within one worker, and downstream
-completion. A local limit or successful enqueue does not establish a system-wide
-guarantee.
+When adding concurrency, define who owns the work, what bounds in-flight
+operations and resources, and who handles completion and failures.
 
 When changing delivery or integration tooling, trace changed inputs through the
 trigger, checked-out revision, dependency build, runtime artifact, and terminal
@@ -125,34 +88,13 @@ that evidence.
 
 ## Review findings
 
-Report a defect or material-risk concern only when you can show a reachable
-failure, violated requirement, regression, or material risk. State the relevant
-code path and the evidence that supports the claim. Keep honest uncertainty
-visible: identify what runtime value, test, or contract would confirm a
-plausible concern.
+Support each defect or material risk with a relevant code path and a reachable
+failure, violated requirement, or regression. Label maintainability suggestions
+separately and describe the ambiguity or work they remove. A preference or an
+unrun check is not evidence of a defect. Report checks you could not run and
+what would resolve material uncertainty.
 
-Distinguish defects from maintainability suggestions. A non-blocking suggestion
-can be supported by a specific ambiguity, information leak, or navigation burden
-without demonstrating a runtime failure. Explain what the reader must infer or
-trace and how the proposed change reduces that work; preference alone is not
-evidence.
-
-After verifying findings, check whether several share one root cause. Merge them
-when one coordinated change would fix them; otherwise, keep them separate. Do
-not create a category solely to group unrelated findings.
-
-For broad static audits or refactor planning, report a systemic pattern only
-when it has at least two concrete instances and changes the remediation. Give
-the pattern a plain name, cite representative locations, explain the shared
-cost, and propose the coordinated fix. A single severe finding remains a
-finding.
-
-Order findings by merge impact and then blast radius. Lead with the findings
-that reduce the most risk or complexity.
-
-## Honest uncertainty
-
-Say what you did not check. Report verification gaps separately from defects.
-Missing tests or an unrun check do not, by themselves, establish incorrect
-behavior. State what evidence would resolve an uncertainty. Do not write
-confident conclusions about code you did not inspect.
+Combine findings when they share a cause and one fix addresses them. In a broad
+audit, call a pattern systemic only if at least two concrete instances support
+it and grouping changes the fix. Cite representative locations and explain the
+shared cost. Order findings by merge impact, then blast radius.
