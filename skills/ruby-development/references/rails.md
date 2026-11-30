@@ -4,10 +4,11 @@ Check the installed Rails and job-library versions before relying on an API.
 
 ## Loading code
 
-Rails autoloads application constants, and Bundler requires the gems in the
-`Gemfile`. Do not add `require` or `require_relative` for either. Specs for code
-that depends on Rails should load the repository's Rails helper, usually
-`rails_helper`, rather than requiring application files directly.
+Let the app's autoloader load the constants it manages, and let Bundler load
+gems the app already auto-requires. Follow the project's boot and loading
+conventions for other files and gems. Specs that depend on Rails should load the
+repository's Rails helper, usually `rails_helper`, instead of requiring
+autoloaded application files directly.
 
 ## Model behavior and capabilities
 

@@ -16,10 +16,10 @@ the shell's default Ruby may differ from the project's runtime. Inspect the
 owning code and its callers rather than inferring a framework from directory
 names alone.
 
-For Rails work, read [Rails mechanisms](references/rails.md) in full before
-changing models, concerns, callbacks, database queries, controller input,
-presenters, components, authorization, feature flags, jobs, or migrations. Do
-not load it for plain Ruby scripts or libraries that do not use Rails.
+For Rails work, read the sections of [Rails mechanisms](references/rails.md)
+that govern the change. Follow behavior across sections when it crosses a
+boundary: a callback that enqueues a job after commit needs both callback timing
+and job guidance. Skip the reference for code that does not use Rails.
 
 ## Values and failures
 
