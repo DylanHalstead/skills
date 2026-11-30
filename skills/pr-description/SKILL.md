@@ -5,125 +5,52 @@ description: Use when drafting, revising, or reviewing a pull request title or d
 
 # Pull request descriptions
 
-Write a cover note for the reviewer, not a changelog, diff summary, or record of
-commands run. Give the reviewer the intent and context that the diff cannot.
+Write for the reviewer. Explain what changed, why, and what the diff cannot
+show.
 
 ## Gather context
 
-Use the work and decisions already established in the current session. Do not
-reread the entire branch when that context is current and sufficient.
+Read the repository's instructions and PR template. Keep required headings,
+order, markers, and checklists. Reuse what you know from the current work. Check
+Git or GitHub to fill gaps or verify claims. For a full draft or refresh, read
+the current branch diff in full if the context is unclear or stale, the branch
+has changed materially, or the user asks for it. For a title or wording edit,
+check only the evidence needed for that edit. Ask if you cannot establish why
+the change was made.
 
-Read the repository instructions and PR template before drafting. When a
-template has an explicit structure, preserve its headings, order, required
-markers, and checklists. Apply this skill within that structure instead of
-replacing it.
+## Title and body
 
-Check Git or GitHub to fill gaps or verify material claims. Read the full branch
-diff when drafting or refreshing the whole description and the scope is unclear,
-stale, or materially changed, or when the user asks for a full review. For a
-title or wording edit, inspect only the evidence needed for that edit.
+Write a concise title that describes the change. Follow the repository's PR
+title rules; commit-message rules apply only if the repository says so.
 
-Do not invent motivation. Ask the user when the reason for the change cannot be
-established from the conversation, issue, commits, or repository context.
-
-## Title
-
-Write a concise title describing the changed behavior. Follow the repository's
-title convention; apply commit-message rules only when the repository also
-requires them for PR titles.
-
-## Default body
-
-Use this structure when the repository does not define one:
+When there is no template, use this order:
 
 ```markdown
 ## What
 
-<One short paragraph describing the changed behavior and affected surface.>
+<Describe the changed behavior or contract and where it applies.>
 
 ## Why
 
-<One short paragraph explaining the problem, goal, or decision behind it.>
+<Explain the problem and why this approach makes sense.>
 
 ## Notes
 
-<Only non-obvious context that helps the reviewer judge the change.>
+<Include only context that affects how to review, deploy, or use the change.>
 ```
 
-Put **What** before **Why** so the reviewer knows what the rationale refers to.
-Use short paragraphs by default. Use bullets when the change has independent
-behaviors that are clearer as a list.
+Use short paragraphs, or bullets for independent changes. For a small mechanical
+change, What and Why can share a paragraph. Omit Notes unless a risk, trade-off,
+rollout constraint, deliberate omission, or open decision matters to the
+reviewer. Include an issue or design link when it supplies useful context,
+validation when it changes confidence in risky behavior, and a visual when it
+shows a change the prose and diff cannot. Put the visual beside the point it
+explains.
 
-Omit **Notes** when nothing earns it. For a trivial mechanical change, collapse
-What and Why into one short paragraph when headings would add more ceremony than
-clarity.
+## Edit the draft
 
-## What belongs in each section
-
-### What
-
-State observable behavior, affected contracts, or the shape of the change. Give
-enough context for a reviewer to locate the change in their mental model without
-narrating files or commits.
-
-### Why
-
-Explain what was awkward, broken, risky, costly, or impossible before the
-change. Record why the chosen approach matters when a reasonable alternative
-exists. This is the highest-value section because the diff cannot recover
-intent.
-
-### Notes
-
-Include an item only when it changes how someone should assess or use the
-change:
-
-- a non-obvious implication, risk, tradeoff, or rejected alternative
-- migration, compatibility, rollout, or rollback constraints
-- a deliberate omission or boundary that may otherwise look accidental
-- a specific decision or area where reviewer judgment would help
-- a verified issue, design document, or prior discussion
-- meaningful validation when its result changes confidence in risky behavior
-
-Include screenshots, before/after examples, or a compact structural view only
-when they clarify changed behavior, contracts, or ownership beyond prose and the
-diff. Keep the visual beside the relevant explanation; omit decorative or
-self-evident views.
-
-## Cut aggressively
-
-Delete content that does not help a reviewer understand or judge the change:
-
-- facts obvious from a quick reading of the diff
-- file-by-file inventories and commit narration
-- routine commands, CI logs, test lists, and generic check sections
-- installation or platform behavior the intended reviewer already knows
-- empty headings, placeholders, and “not applicable” filler unless required
-- generic requests to check tests, errors, edge cases, or code quality
-- decorative screenshots and diagrams
-- claims such as “robust,” “clean,” “comprehensive,” or “fully tested”
-- the history of revisions made while the PR was under review
-
-Keep motivation, behavior changes, real decisions, open questions, and material
-risk. Cut mechanism before cutting intent.
-
-## Style
-
-Use active voice and specific verbs. Keep one idea per sentence and one term per
-concept. Prefer a concrete sentence over a heading with one weak bullet beneath
-it. Avoid repeating the title verbatim or opening with “This PR.”
-
-Write for a competent engineer with limited attention. Point out only context
-that the author knows and the reviewer needs.
-
-## Final pass
-
-Before returning a draft or publishing a change, use the checks that apply:
-
-1. Can the reviewer understand the change's intent and scope before reading the
-   diff?
-2. Does every paragraph help the reviewer make a decision?
-3. Does the body describe the current branch rather than how it evolved?
-4. Are all issue links, risks, results, and behavior claims supported by
-   evidence?
-5. Can anything be removed without losing intent or review-relevant context?
+Describe the current branch and verify links, behavior claims, and reported
+results. Use plain verbs and cut anything the reviewer can see in the diff or
+CI: file inventories, commit history, routine checks, and empty placeholders
+unless the template requires them. Keep details that explain a decision or help
+the reviewer assess the change.
