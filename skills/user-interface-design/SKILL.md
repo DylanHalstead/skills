@@ -57,28 +57,30 @@ defaults. Do not require a new document or write one without authorization.
 
 ## Work through the design
 
-Use this order to reason about new UI. For a focused adjustment or review, start
-at the relevant concern and leave settled decisions alone. These are not
-mandatory phases, approval gates, or an execution-plan template.
+For a focused adjustment or review, use the steps that apply to the affected
+task and leave settled decisions alone.
 
 1. **Start with a feature.** Identify the real content, primary task, and useful
    action. Design that surface before inventing navigation, sidebars, or a page
    frame. In an existing app, work within its shell unless changing it is in
    scope.
-2. **Make the proposal concrete.** Use representative content and a low-fidelity
-   sketch or interface example. Use grayscale when it isolates a structural
-   choice; include meaningful imagery or type treatment when the content or
-   agreed direction depends on it. A small request may need only a local
-   comparison, not a whole-screen sketch.
-3. **Keep the version useful and small.** Include the states needed for the
-   agreed feature. Omit speculative controls and implied functionality that will
-   not work. Design the empty state with the populated state.
+2. **Try the core task.** If the feature works today, walk through the affected
+   interaction when you can. Note where it breaks down and what should stay. For
+   new UI, sketch the smallest useful path with representative content. Use
+   grayscale when it helps isolate a structural choice; include imagery or type
+   when the design depends on it.
+3. **Keep the version useful and small.** Include the states the feature needs,
+   and design the empty state alongside the populated state. Omit controls for
+   functionality that will not work. When building a new feature, try the core
+   interaction with realistic content before polishing details or extending the
+   pattern to other screens.
 4. **Apply a coherent system.** Reuse documented scales and components. Where
    guidance is missing, establish only the tokens needed for this surface.
    Refine hierarchy, grouping, type, color, and elevation where they affect the
    task; load supporting references only for those concerns.
-5. **Check the result.** Review the applicable criteria below. Check the
-   rendered result and changed interactions when implementing a surface.
+5. **Check the result.** Review the applicable criteria below. When implementing
+   a change, inspect the rendered result and rerun the affected task, including
+   any recovery path the change touches.
 
 ## Design defaults
 
@@ -103,10 +105,10 @@ are usability defaults, not a prescribed visual identity.
 
 ### Type, color, and personality
 
-- Use a coherent, hand-tuned type scale and a limited set of font families and
-  weights. Tune line-height for the font and line length; headings generally
-  need tighter leading than body text. Read
-  [Typography](references/typography.md) when establishing these treatments.
+- Use a consistent type scale and a limited set of font families and weights.
+  Tune line-height for the font and line length; headings generally need tighter
+  leading than body text. Read [Typography](references/typography.md) when
+  establishing these treatments.
 - Define a fixed palette before assigning shades across components. Tune it in
   context rather than deriving new shades independently at each call site.
 - Keep font choice, corner radius, color temperature, and copy tone consistent
