@@ -60,9 +60,3 @@ Use a restrained accent or background treatment when hierarchy already works. Do
 not add regions, illustrations, or custom controls merely to make the screen
 feel designed. Prefer native or installed accessible controls; a brand-colored
 selection state need not require a new widget.
-
-Empty states should explain whether the user has no records, no matching
-results, or lacks access. Offer the action that applies: create something,
-adjust filters, or request access. Preserve search and filter controls when they
-help recover from no results. Hide only controls that have no useful function in
-that state.

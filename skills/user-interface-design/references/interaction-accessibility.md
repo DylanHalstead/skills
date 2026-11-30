@@ -84,7 +84,9 @@ risk, reversibility, and the opportunity to recover. Avoid both silent,
 irreversible loss and confirmation dialogs for every routine action.
 
 Loading, no records, no matching results, and permission failures are distinct
-states. Explain the state and offer an applicable next action. For partial
+states. Explain the state and offer an applicable next action, such as creating
+an item, adjusting filters, or requesting access. Keep search and filter
+controls available when they help users recover from no results. For partial
 success, keep completed work visible and make failed or pending portions
 identifiable; define whether retry affects only failed work. Do not present a
 mixed outcome as total success or erase usable content because one region
