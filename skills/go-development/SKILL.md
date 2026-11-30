@@ -11,7 +11,8 @@ toolchain, before choosing language features or APIs.
 
 ## Go conventions
 
-- Use `gofmt`; use `goimports` and import grouping configured by the repository.
+- Use the repository's formatter and import grouping. Default to `gofmt`; use
+  `goimports` when the project uses it.
 - Group statements by logical operation, using blank lines between operations.
   Keep an operation and its error handling together. Prefer spacing over
   extracting helpers merely to break up dense code.
@@ -105,8 +106,8 @@ differed.
 ## References and checks
 
 - [Client design](references/clients.md): read before changing client contracts,
-  constructors, functional options, client-injection interfaces, resource
-  ownership, HTTP transports, or retry policies.
+  construction, injection, HTTP transports, response-body ownership, or retry
+  policies.
 - [Modern Go](references/modern-go.md): read when adopting version-dependent
   features or replacing boilerplate with newer standard-library APIs.
 - [Testing](references/testing.md): read when designing table setup, dependency
