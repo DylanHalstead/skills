@@ -5,59 +5,39 @@ description: "Build, debug, refactor, and review frontend components and feature
 
 # Frontend development
 
-Build, debug, and review frontend code within the project's framework, data
-layer, and styling system. Keep page data, interaction state, and browser
-resources with the owners that can govern their lifetimes.
-
-Own implementation decisions. `visual-design` owns art direction;
-`user-interface-design` owns UI fundamentals and observable interaction
-expectations. Frontend development implements the agreed experience through
-components, state, routing, events, and runtime behavior. A runtime fix with an
-agreed interface does not require redesigning it.
+Implement the agreed experience in the project's framework, data layer, and
+styling system. Keep data, state, and browser resources with the code that
+controls their lifetimes.
 
 ## Establish the local contract
 
-Read project instructions, the target package's dependencies, and comparable
-implementations before choosing a mechanism. Identify what renders at build
-time, on the server, and in the browser. Check installed versions before using
-an API. Keep repository-specific package boundaries, filenames, and test
-commands local.
+Read project instructions and comparable code. Check installed versions and
+identify what runs at build time, on the server, and in the browser before
+choosing an API.
 
-When choosing an unfamiliar browser API, investigating a browser-specific
-workaround, or checking whether a native feature can replace a dependency, read
-the relevant
-[Modern Web Guidance guide](https://github.com/GoogleChrome/modern-web-guidance#the-full-list)
-if available. Verify the specific feature against current browser compatibility
-data and the project's support targets. Use the guide as a reference, not as
-permission to replace a working implementation or expand the requested scope.
+For an unfamiliar browser API, a browser-specific workaround, or a possible
+native replacement for a dependency, consult
+[Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance#the-full-list)
+if available. Check current compatibility against the project's support targets.
 
-Read applicable `DESIGN.md` guidance when the change affects the rendered
-surface, including a shared or brand owner named by project instructions. Use it
-for design intent and the existing styling system for implementation. Surface
-conflicting requirements that affect the requested change; do not silently
-rewrite intent, audit unrelated token drift, or create a second design system.
-When no design document exists, follow established components and styles.
+For visible changes, follow applicable `DESIGN.md` guidance, including shared
+guidance named by the project. If no document applies, follow established
+components and styles. Surface conflicts that affect the change; leave unrelated
+drift alone.
 
-When implementation leaves design decisions open or changes their contract, load
-the relevant companion from the available skills list and read its `SKILL.md` if
-it is not already loaded. If unlisted, resolve the fallback relative to this
-skill:
+Load a companion only if the change leaves a decision open or changes the agreed
+design:
 
-- **`user-interface-design`** (`../user-interface-design/SKILL.md`): for
-  unresolved or changed hierarchy, navigation, controls, states, interaction
-  expectations, or accessibility requirements.
-- **`visual-design`** (`../visual-design/SKILL.md`): for unresolved or changed
-  art direction, expressive composition, or visual identity. Building a new page
-  inside an agreed system does not automatically require new art direction.
+- **`user-interface-design`** (`../user-interface-design/SKILL.md`): hierarchy,
+  navigation, controls, states, interaction, or accessibility.
+- **`visual-design`** (`../visual-design/SKILL.md`): art direction, expressive
+  composition, or visual identity.
 
-Do not reopen settled decisions merely because implementation changes. An
-agreed-interface runtime fix can stay in this skill. If a required companion is
-unavailable, ask for its location and continue independent work.
+Use the advertised `SKILL.md` or the fallback relative to this skill. If a
+required companion is missing, ask for it and continue independent work.
 
-For a focused fix, trace the interaction and data path that can explain the
-failure. For a feature, identify the required inputs, actions, states, and reset
-behavior. Do not introduce a store, query library, form library, or component
-framework merely to satisfy this skill.
+For a fix, trace the interaction and data path that could explain the failure.
+For a feature, identify inputs, actions, states, and when state resets.
 
 ## Page data and runtime boundaries
 
@@ -121,12 +101,10 @@ just to shorten files. Extract repeated behavior into an owner with a useful
 contract, such as a shared submit operation, not a collection of unrelated
 hooks.
 
-Use children, slots, or renderable regions for caller-owned content, and
-callbacks for caller-owned actions. Variants and independent size/tone props are
-useful when they describe supported treatments; do not ban booleans or prescribe
-compound components for every control. Avoid prop combinations that imply
-impossible states, and preserve native attributes, accessible names, and event
-behavior.
+Use slots or children for caller-owned content and callbacks for caller-owned
+actions. Choose props that describe supported treatments and avoid combinations
+that imply impossible states. Preserve native attributes, accessible names, and
+event behavior.
 
 Use the existing tokens, utilities, and primitives. Keep repeated treatments in
 their styling owner rather than copying class strings across surfaces. Respect
