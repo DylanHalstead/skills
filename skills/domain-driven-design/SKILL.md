@@ -1,6 +1,6 @@
 ---
 name: domain-driven-design
-description: "Models business domains with ubiquitous language, value objects, entities, aggregates, bounded contexts, domain events, repositories, and anti-corruption layers. Use when changing core business rules or invariants; defining domain or service boundaries; deciding between entities, value objects, and aggregates; splitting a monolith by business capability; or fixing a model that no longer matches the business. Skip scripts, infrastructure glue, and CRUD with no meaningful domain invariant."
+description: "Design or review business rules, invariants, and model boundaries. Use when deciding between entities, value objects, and aggregates; defining bounded contexts; splitting a monolith by business capability; or fixing a model that no longer matches the business. Skip scripts, infrastructure glue, and CRUD with no meaningful domain invariant."
 ---
 
 # Domain-driven design
@@ -38,7 +38,11 @@ reference. Keep an aggregate's invariants within its atomic consistency
 boundary. Choose consistency across aggregates from the business requirements;
 use eventual consistency only when delayed updates are acceptable.
 
-## Bound contexts
+If order confirmation requires the lines and total to agree immediately, confirm
+through the order root so it can enforce that rule. If fulfillment may update
+later, it does not need to share that atomic boundary.
+
+## Bounded contexts
 
 A bounded context is a model and language boundary, not a deployment unit. The
 same word may have different valid meanings in billing, shipping, and support.
