@@ -5,48 +5,24 @@ description: "Develop, compare, apply, and critique visual direction for website
 
 # Visual design
 
-Develop a visual language that fits the subject, audience, content, and use
-scene. Make the direction concrete enough to discuss or build. Distinctiveness
-should come from those constraints, not from adding fashionable effects or
-avoiding anything familiar.
+Develop a visual language that fits the subject, audience, content, and setting.
+Make the direction concrete enough to discuss or build.
 
-## Ownership and companions
-
-Own art direction: composition, type character, palette character, imagery,
-materials, and the expressive role of motion. Do not choose frameworks, storage,
-routing, animation libraries, or dependencies as part of a visual proposal.
-
-Load companions from the available skills list and read their `SKILL.md` when
-their concerns apply. If unlisted, resolve the fallback relative to this skill:
-
-- **`user-interface-design`** (`../user-interface-design/SKILL.md`): when the
-  work specifies or changes an interface's hierarchy, navigation, controls,
-  interaction expectations, states, or accessibility. It owns usability and UI
-  fundamentals, including legibility, functional color roles, and recovery.
-- **`frontend-development`** (`../frontend-development/SKILL.md`): when building
-  or reviewing the implementation. It owns components, styling mechanics,
-  events, runtime motion, performance, and browser resource lifetimes.
-
-A comparison of references or a visual-direction discussion need not load
-implementation guidance. A runtime-only fix or local usability adjustment need
-not reopen visual direction. If a required companion is unavailable, ask for its
-location and continue independent work.
+Load **`user-interface-design`** (`../user-interface-design/SKILL.md`) for
+usability, interaction, or accessibility decisions. Load
+**`frontend-development`** (`../frontend-development/SKILL.md`) when building or
+reviewing implementation. Use the advertised `SKILL.md` or the fallback relative
+to this skill. If a required companion is missing, ask for it and continue
+independent work.
 
 ## Establish what may change
 
-Read applicable project instructions and `DESIGN.md` before proposing a change.
-Look at the repository root, target app or package, then `docs/DESIGN.md` or
-`.design/DESIGN.md`; follow instructions to a shared brand owner. Read root and
-scoped guidance when both apply and surface conflicts affecting this surface.
-Read [Read, write, and review DESIGN.md](references/design-md.md) when the user
-asks to interpret, author, update, or review the document itself. Routine design
-work that only applies existing guidance does not need this reference.
-
-Use documented intent as authority and representative rendered surfaces,
-components, tokens, and assets as evidence of the incumbent identity. Missing
-`DESIGN.md` does not make an existing product a blank canvas. If documented
-intent and implementation differ, identify the relevant mismatch without
-reconciling unrelated drift.
+Read project instructions and the applicable `DESIGN.md`. Check the root, target
+package, `docs/`, `.design/`, and any named shared design owner. Use root and
+scoped guidance where each governs. Follow documented intent; inspect
+representative screens, components, and assets to understand the current
+identity. Surface conflicts that affect the work. For a task about the document
+itself, use [Read, write, and review DESIGN.md](references/design-md.md).
 
 Distinguish the scope from the request:
 
@@ -59,10 +35,8 @@ Distinguish the scope from the request:
   Preserve product truth, function, factual copy, and commitments not explicitly
   in scope. Identify proposed departures from documented intent.
 
-Ask if preservation versus replacement changes the result and cannot be
-inferred. Do not silently edit `DESIGN.md`, invent another source of truth, or
-require a new context document. Save decisions only when requested, at their
-owning scope.
+Ask when it is unclear whether to preserve or replace the identity. Write or
+update `DESIGN.md` only when requested.
 
 ## Ground the direction
 
@@ -84,12 +58,8 @@ Different surfaces of one product can need different expression:
 | Understand: documentation, an article, or a guide       | Reading rhythm, structure, useful wayfinding, and clarity                                  |
 | Engage with the work: a portfolio or gallery            | The artifact leads; the surrounding interface supports discovery                           |
 
-These are lenses for the surface, not agent modes or required labels. A tool's
-landing page and editor need not share the same composition or motion intensity.
-
-Separate supplied facts, inspected evidence, and hypotheses. Reference sites
-show possible treatments, not proof that those treatments improve user outcomes.
-Ask only for gaps that materially change the direction, scope, or asset needs.
+Ask only about gaps that change the direction, scope, or assets needed.
+Reference sites show possible treatments, not evidence of user outcomes.
 
 ## Make a proposal concrete
 
@@ -132,46 +102,25 @@ specimen portfolio might lead with live text and a compact comparison grid. Both
 let the work lead; neither needs the other's imagery, density, or motion. The
 medium and browsing task explain the difference, not a universal hero rule.
 
-State why the recommendation fits and its main cost: asset production, reading
-speed, implementation complexity, or loss of familiarity. Mark settled choices,
-tentative choices, and material open questions without imposing a phase
-template.
-
-A direction discussion does not authorize implementation. Do not write source,
-produce a full prototype, generate assets, or save a design note merely to make
-a proposal feel complete. When building is requested, carry the chosen direction
-through implementation and verification; do not ask the user to reconfirm
-routine details already specified.
+Explain why the recommendation fits and name its main cost, such as asset
+production or loss of familiarity. Distinguish settled decisions from open
+questions. Keep direction discussions at proposal scale unless the user asks to
+build, produce assets, or save a design note.
 
 ## Apply and critique the direction
 
-Judge familiar patterns by what they do for this content. A repeated layout can
-make plans easy to compare or give unequal ideas the same visual weight. Keep it
-when it helps the visitor.
+Use [Critique an existing screen](references/existing-screen-critique.md) when
+reviewing emphasis, composition, or product evidence. Decide whether a local
+correction is enough or the direction itself needs to change.
 
-When critiquing an existing screen's emphasis, composition, or use of product
-evidence, read
-[Critique an existing screen](references/existing-screen-critique.md) to decide
-whether the screen needs a local correction or a change in direction.
+Check that the design is specific to this subject: would changing only the name
+and accent leave an equally plausible page for a competitor? Verify that the
+identity survives narrow layouts, long content, and required states without
+hiding essential content. Flag missing assets, permissions, and performance
+constraints before promising a treatment.
 
-Keep these checks tied to the requested surface:
-
-- Does the result express the chosen direction through composition and content,
-  or only through a decorative skin?
-- What makes it specific to this subject? Would changing the name and accent
-  leave an equally plausible page for any competitor?
-- Does emphasis support the visitor's purpose, or does the surrounding interface
-  compete with the product, its evidence, or the task at hand?
-- Are repeated sections useful repetition, or evidence that one layout was
-  applied regardless of each section's job?
-- Do imagery and copy carry supplied truth? Do not fabricate testimonials,
-  customer logos, metrics, availability, or product screenshots. Label sample
-  content and distinguish a concept illustration from a real product capture.
-- Does the identity survive narrow layouts, long content, and required states?
-  Do not preserve a dramatic desktop crop at the cost of essential content.
-- Can the proposed media or effects actually be delivered within scope? Identify
-  unavailable assets, permissions, tool capabilities, or performance constraints
-  instead of claiming completion from placeholders.
+Label sample content and distinguish illustrations from product captures. Do not
+invent testimonials, customer logos, metrics, availability, or screenshots.
 
 For implementation, inspect the rendered target and relevant changed states at
 representative sizes. Batch related observations, fix supported defects, and
