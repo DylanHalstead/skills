@@ -5,8 +5,11 @@ description: "Create, improve, and validate reusable agent skills. Use when turn
 
 # Skill creator
 
-Produce a skill another agent can use without this conversation. Own the work
-from scope and wording through proportionate verification.
+For a review or comparison, use [the review guide](references/review.md) and
+report findings without editing unless the user asks for changes.
+
+For creation or revision, write a skill another agent can use without this
+conversation. Use the steps below to scope, draft, and verify it.
 
 ## 1. Establish the need
 
@@ -30,10 +33,8 @@ one-off request, use a prompt; for a mechanically enforceable rule, use a check
 or runtime control. If the agent already succeeds without added guidance,
 consider whether a skill offers enough value to justify maintaining it.
 
-For an existing skill, inspect its references, scripts, and callers before
-changing shared behavior. Preserve unrelated content. When reviewing a skill or
-comparing packages, read [the review guide](references/review.md) before judging
-boundaries, instruction quality, or proposed changes.
+Before changing an existing skill's behavior, inspect its references, scripts,
+and callers. Preserve unrelated content.
 
 Proceed when the task, boundaries, source of expertise, and success criteria are
 clear. Do not invent domain rules to fill gaps.
@@ -121,10 +122,10 @@ practices" when it provides none of these.
 For example:
 
 ```text
-Vague: Handle missing information appropriately.
+Vague: Read the migration guide as needed.
 
-Concrete: Ask for missing information only when it changes the result.
-Otherwise, proceed and state the relevant assumption.
+Concrete: Read references/migrations.md when the change must support records
+written by an older version. Skip it for a new format with no existing records.
 ```
 
 - Remove introductions, repeated meanings, stale facts, and empty sections.
@@ -148,9 +149,10 @@ only if another agent can still execute it.
 
 Parse frontmatter with an existing YAML parser and check the field constraints.
 Check local references, required tools, and discovery in the target environment.
-Preserve applicable licenses when incorporating third-party material. Run
-bundled scripts with their documented interpreter in a safe workspace, checking
-normal and error paths.
+Preserve applicable licenses when incorporating third-party material. Inspect
+bundled scripts before running them. When execution is in scope, run trusted
+scripts with their documented interpreter and safe fixtures. Check normal and
+error paths and report anything you skipped.
 
 Check routing and execution separately. Use realistic requests that should
 activate the skill, adjacent requests that should not, and at least one boundary
