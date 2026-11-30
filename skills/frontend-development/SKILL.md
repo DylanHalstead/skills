@@ -5,9 +5,9 @@ description: "Build, debug, refactor, and review frontend components and feature
 
 # Frontend development
 
-Build the requested feature using the project's framework, data layer, and
-styling system. Keep page data, interaction state, and browser resources with
-the owners that can govern their lifetimes.
+Build, debug, and review frontend code within the project's framework, data
+layer, and styling system. Keep page data, interaction state, and browser
+resources with the owners that can govern their lifetimes.
 
 Own implementation decisions. `visual-design` owns art direction;
 `user-interface-design` owns UI fundamentals and observable interaction
@@ -101,6 +101,10 @@ start several sessions; old timers, requests, or exit completions must not
 mutate or finish a newer session. Define whether superseded outcomes still
 notify their original caller. Use the framework's reset mechanism when
 appropriate, with explicit preservation behavior where unmounting is not enough.
+
+To check a dialog's session boundary, start a save, close the dialog, and reopen
+it for another record before the save finishes. The old result must not replace
+the new draft or close the reopened dialog.
 
 For URL-backed controls, use validated router state as the authority. Preserve
 unrelated search parameters. Keep credentials and sensitive draft data out of
