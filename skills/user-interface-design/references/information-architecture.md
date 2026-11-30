@@ -61,10 +61,17 @@ settings panel may need only clear groups and labels, not a search system.
 - **Unfamiliar domain:** plain-language entry points and examples; search alone
   cannot help someone who does not know what to ask for.
 
-Combine search and browse when tasks need both. For filters, show selection and
-a usable reset or broadening path. Distinguish an empty collection from no
-matches. Do not disable a zero-count filter blindly when counts are unavailable
-or changing; choose behavior from the data and task contract.
+Use progressive disclosure for secondary options. Keep common actions and
+anything needed for the current decision visible; put uncommon options behind a
+label that says what it reveals. Favor recognition over recall: show the current
+choices where they affect the task. For example, advanced filters can live in a
+panel, but show applied filters alongside the results so users can tell why the
+list changed without reopening it.
+
+Combine search and browse when tasks need both. Give filters a usable reset or
+broadening path. Distinguish an empty collection from no matches. Do not disable
+a zero-count filter blindly when counts are unavailable or changing; choose
+behavior from the data and task contract.
 
 ## Orientation and validation
 

@@ -26,9 +26,15 @@ sequence merely to decorate unrelated features.
 
 ## Space communicates relationships
 
-Default to generous space, then tighten where it improves the task. Keep gaps
-within groups smaller than gaps between groups. A heading belongs closer to the
-content below it than to the preceding section.
+Default to generous space, then tighten where it improves the task. Under the
+law of proximity, people read neighboring elements as a group. Keep gaps within
+groups smaller than gaps between groups. A heading belongs closer to the content
+below it than to the preceding section.
+
+When reviewing spacing, compare gaps by role: label to input, heading to
+content, or group to group. Reuse the same token for equivalent gaps unless the
+content or density calls for a difference. For controls, judge padding with the
+rendered line height and check that the actual hit area remains usable.
 
 When no spacing scale exists, start with useful steps such as `4, 8, 12, 16, 24,
 32, 48, 64, 96px`. Compare adjacent tokens rather than incrementing by an

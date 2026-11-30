@@ -7,9 +7,11 @@ support a formal direction, modest rounding a neutral direction, and stronger
 rounding a playful direction. Carry that choice across comparable components
 rather than alternating square and rounded treatments by whim.
 
-Nested shapes need a smaller inner radius so the gap looks even. Functional
-shapes, such as circular avatars, do not require every container to be circular.
-Resolve a proposed personality change with the user before applying it broadly.
+For closely inset surfaces with even padding, start with an inner radius smaller
+than the outer radius by the inset distance, using the available radius tokens.
+For separate surfaces, choose each radius for its role. Functional shapes, such
+as circular avatars, do not require every container to be circular. Resolve a
+proposed personality change with the user before applying it broadly.
 
 ## Elevation describes relationships
 
@@ -41,10 +43,11 @@ For text over an image, check the region behind the text across crops and
 responsive sizes. A background overlay, separate text surface, or image
 treatment can stabilize contrast. A text shadow alone does not prove contrast.
 
-Use consistent icon style and intended optical sizes. If a small glyph looks
-poor at a large size, choose a suitable asset or keep it small within a larger
-shape. Crop or simplify screenshots rather than shrinking their content into
-unreadable text.
+Use consistent icon style and intended optical sizes. Judge the visible glyph at
+its rendered size, not just the alignment of its bounding box. An asymmetric
+glyph can look off-center even when its box is centered; adjust the glyph or its
+placement without shifting the control's hit area. Crop or simplify screenshots
+rather than shrinking their content into unreadable text.
 
 Constrain user uploads to appropriate frames without distortion. Preserve the
 image's meaning when cropping matters. Provide fallbacks and meaningful

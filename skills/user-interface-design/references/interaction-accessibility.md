@@ -67,9 +67,11 @@ Use the indicator that matches the operation: a spinner for an unknown short
 wait, progress for measurable work, or a skeleton when the incoming layout is
 known. Preserve enough context that users understand what is happening.
 
-Make pending work clear and prevent duplicate submissions. Keep feedback
-accessible and avoid unnecessary layout shifts or focus loss. Announce important
-status changes without moving focus for every update.
+Acknowledge an action promptly without implying it succeeded. If saving takes
+time, show that the save is pending; say “Saved” only once the outcome is
+confirmed. Prevent duplicate submissions. Keep feedback accessible and avoid
+unnecessary layout shifts or focus loss. Announce important status changes
+without moving focus for every update.
 
 Define what user-entered work survives validation errors, recoverable request
 failures, and navigation. Preserve valid input and a useful retry path. Warn
@@ -102,9 +104,9 @@ implementation.
 ## Motion
 
 Animate to explain a state change, provide feedback, or preserve continuity.
-Skip motion that adds delay to repetitive work. Short feedback often works
-around 100–150ms, simple transitions around 150–250ms; tune to context instead
-of enforcing a universal duration.
+Skip motion that adds delay to repetitive work, such as repeatedly opening a
+command palette. Short feedback often works around 100–150ms, simple transitions
+around 150–250ms; tune to context instead of enforcing a universal duration.
 
 Respect reduced-motion preference. Preserve the same state information without
 movement. Avoid flashing, compulsory parallax, and unrelated looping motion. Let
@@ -119,7 +121,15 @@ preserve where it was grabbed. On release, continuity and momentum can help
 explain where it settles; bounce is not required for an ordinary menu or button.
 An interrupted transition should continue from the visible position rather than
 jumping to its old target. Reversible panels should retain a coherent relation
-to their source and return path.
+to their source and return path. An animated anchored popover should appear to
+open from its trigger; a centered modal need not.
+
+An initial hover delay avoids accidental tooltip reveals. Once a tooltip is
+open, switching to a neighboring trigger can skip that delay. Keep the tooltip
+visible when the pointer moves from its trigger onto it. Preserve keyboard
+access and dismissal without requiring the pointer or focus to move. When
+changing tooltip timing, check both paths: move onto the open tooltip to read
+it, then switch directly between neighboring triggers.
 
 Distinguish interrupting presentation from canceling an operation. A user can
 reverse a panel transition without resubmitting its form or undoing a server
@@ -147,9 +157,16 @@ handling to implementation guidance.
 - Test text resizing, zoom, narrow layouts, and long content for loss of
   information or functionality. Dense UI still needs usable pointer targets. For
   WCAG 2.2 AA, check the 24 CSS px target-size requirement or its permitted
-  spacing/other exceptions; larger targets can improve touch use.
+  spacing/other exceptions. Fitts’s law also points to reach: larger, nearer
+  targets are easier to hit. Check that frequent controls are easy to reach from
+  where users work. If the hit area extends beyond a small glyph, check that it
+  does not overlap neighboring controls.
 - Check supported themes and reduced-motion or forced-color modes when relevant.
   An automated checker can assist but cannot establish complete accessibility.
+- For a changed transition, repeat or reverse the action before it ends. Look
+  for jumps, stale content, or input that stops working until motion finishes.
+  If the cause is hard to see at normal speed, replay it slowly and then recheck
+  at normal speed.
 
 A source-only review can identify missing contracts, but cannot confirm rendered
 contrast, layout, or assistive-technology behavior.
