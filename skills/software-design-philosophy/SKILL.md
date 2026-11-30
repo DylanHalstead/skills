@@ -28,13 +28,14 @@ interface. Judge the knowledge callers need, not method count or file length.
 
 Pull complexity downward. Let the module that owns a concern handle its edge
 cases, defaults, and invariants rather than making every caller repeat them.
-Different layers should expose different abstractions. A layer that only
-forwards calls has not earned its boundary.
+Different layers should expose different abstractions.
 
 Before extracting a module, compare it with keeping the operation and private
-helpers together. Name what it hides and account for the navigation it adds. If
-removing a boundary loses no information hiding or invariant protection,
-consider collapsing it. File length alone does not justify extraction.
+helpers together. Name what it hides and account for the navigation it adds. An
+adapter that forwards calls can still protect callers from a provider's specific
+types. Consider collapsing a boundary if it hides nothing, protects no
+invariant, and serves no necessary substitution. File length alone does not
+justify extraction.
 
 Red flags:
 
@@ -92,9 +93,9 @@ cohesive update.
 
 ## Comments as design documentation
 
-Write no comment by default. Add one only when readers need information to use
-or change the code safely, or to understand difficult logic that clearer code
-cannot adequately express.
+Follow language and repository requirements for API documentation. Add other
+comments when readers need information to use or change the code safely, or to
+understand logic that clearer code cannot adequately express.
 
 Interface comments describe the caller contract beyond the signature, including
 units and edge cases. Lead with what the caller gets before input rules;
