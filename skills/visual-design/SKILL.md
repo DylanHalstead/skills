@@ -1,6 +1,6 @@
 ---
 name: visual-design
-description: "Develop, compare, apply, and critique visual direction for websites and app surfaces. Use when establishing or changing art direction, visual identity, or expressive composition; evaluating visual references; or designing a landing page or portfolio with an unresolved visual direction. Can explore direction without implementing it. Skip routine usability fixes and implementation work inside an agreed design, and software architecture unrelated to visual work."
+description: "Develop, compare, apply, and critique visual direction for websites and app surfaces. Use when establishing or changing art direction, visual identity, or expressive composition; evaluating visual references; or designing a landing page or portfolio with an unresolved visual direction. Also use to read, write, or review a project's DESIGN.md when the document itself is the task. Can explore direction without implementing it. Skip routine usability fixes and implementation work inside an agreed design, and software architecture unrelated to visual work."
 ---
 
 # Visual design
@@ -38,6 +38,9 @@ Read applicable project instructions and `DESIGN.md` before proposing a change.
 Look at the repository root, target app or package, then `docs/DESIGN.md` or
 `.design/DESIGN.md`; follow instructions to a shared brand owner. Read root and
 scoped guidance when both apply and surface conflicts affecting this surface.
+Read [Read, write, and review DESIGN.md](references/design-md.md) when the user
+asks to interpret, author, update, or review the document itself. Routine design
+work that only applies existing guidance does not need this reference.
 
 Use documented intent as authority and representative rendered surfaces,
 components, tokens, and assets as evidence of the incumbent identity. Missing
