@@ -88,11 +88,13 @@ that evidence.
 
 ## Review findings
 
-Support each defect or material risk with a relevant code path and a reachable
-failure, violated requirement, or regression. Label maintainability suggestions
-separately and describe the ambiguity or work they remove. A preference or an
-unrun check is not evidence of a defect. Report checks you could not run and
-what would resolve material uncertainty.
+Trace each defect or material risk from a concrete input or state to a reachable
+failure, violated requirement, or regression. At a contract boundary, name what
+one side supplies, what the other side expects, and where the mismatch becomes
+observable. Label maintainability suggestions separately and describe the
+ambiguity or work they remove. A preference or an unrun check is not evidence of
+a defect. Report checks you could not run and what would resolve material
+uncertainty.
 
 Combine findings when they share a cause and one fix addresses them. In a broad
 audit, call a pattern systemic only if at least two concrete instances support
