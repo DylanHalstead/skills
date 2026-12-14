@@ -25,17 +25,6 @@ guidance named by the project. If no document applies, follow established
 components and styles. Surface conflicts that affect the change; leave unrelated
 drift alone.
 
-Load a companion only if the change leaves a decision open or changes the agreed
-design:
-
-- **`user-interface-design`** (`../user-interface-design/SKILL.md`): hierarchy,
-  navigation, controls, states, interaction, or accessibility.
-- **`visual-design`** (`../visual-design/SKILL.md`): art direction, expressive
-  composition, or visual identity.
-
-Use the advertised `SKILL.md` or the fallback relative to this skill. If a
-required companion is missing, ask for it and continue independent work.
-
 For a fix, trace the interaction and data path that could explain the failure.
 For a feature, identify inputs, actions, states, and when state resets.
 

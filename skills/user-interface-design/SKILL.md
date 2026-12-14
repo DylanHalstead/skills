@@ -1,6 +1,6 @@
 ---
 name: user-interface-design
-description: "Design, refine, and review usable interfaces through feature-first layout, hierarchy, information architecture, interaction, and accessibility. Use for screens, components, navigation and findability, UX reviews, spacing, readable type, functional color and themes, forms, states, tables, and dashboards. Work within the agreed visual direction; use visual-design for art direction or a new visual identity. Skip frontend plumbing without a UI concern and software architecture unrelated to interfaces."
+description: "Design, refine, and review usable interfaces through feature-first layout, hierarchy, information architecture, interaction, and accessibility. Use for screens, components, navigation and findability, UX reviews, spacing, readable type, functional color and themes, forms, states, tables, and dashboards. Work within the agreed visual direction. Skip art direction or new visual identity, frontend plumbing without a UI concern, and software architecture unrelated to interfaces."
 ---
 
 # User interface design
@@ -8,12 +8,6 @@ description: "Design, refine, and review usable interfaces through feature-first
 Start with what users need to find, understand, and do. Define visible behavior
 within the agreed design, leaving implementation choices to the code that owns
 them.
-
-Load **`visual-design`** (`../visual-design/SKILL.md`) when art direction,
-expressive composition, or identity is in scope. Load **`frontend-development`**
-(`../frontend-development/SKILL.md`) when building or reviewing implementation.
-Use the advertised `SKILL.md` or the fallback relative to this skill. If a
-required companion is missing, ask for it and continue independent work.
 
 ## Project intent: DESIGN.md
 

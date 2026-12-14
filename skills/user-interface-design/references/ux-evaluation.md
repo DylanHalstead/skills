@@ -70,9 +70,9 @@ Use these to investigate gaps, not to require a full report on every category:
 - Help where the task actually requires explanation.
 
 Use this skill's owning references for detailed navigation, controls, recovery,
-accessibility, and visual hierarchy. Use `visual-design` only when the review
-also questions the visual direction or expressive composition; a task
-walkthrough need not reopen the brand.
+accessibility, and visual hierarchy. Reopen visual direction or expressive
+composition only when the review asks for it; a task walkthrough need not reopen
+the brand.
 
 ## Report actionable findings
 

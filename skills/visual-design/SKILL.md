@@ -8,13 +8,6 @@ description: "Develop, compare, apply, and critique visual direction for website
 Develop a visual language that fits the subject, audience, content, and setting.
 Make the direction concrete enough to discuss or build.
 
-Load **`user-interface-design`** (`../user-interface-design/SKILL.md`) for
-usability, interaction, or accessibility decisions. Load
-**`frontend-development`** (`../frontend-development/SKILL.md`) when building or
-reviewing implementation. Use the advertised `SKILL.md` or the fallback relative
-to this skill. If a required companion is missing, ask for it and continue
-independent work.
-
 ## Establish what may change
 
 Read project instructions and the applicable `DESIGN.md`. Check the root, target
