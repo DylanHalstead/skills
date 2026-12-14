@@ -25,6 +25,8 @@ or staging them. No Node.js runtime, package manager, or task runner is needed.
 
 ## Skills
 
+- [design-doc](skills/design-doc/SKILL.md): Frame technical problems, compare
+  options, record decisions, and keep project documentation aligned.
 - [domain-driven-design](skills/domain-driven-design/SKILL.md): Model business
   rules, identity, and consistency boundaries.
 - [engineering-standard](skills/engineering-standard/SKILL.md): Follow
