@@ -1,6 +1,6 @@
 ---
 name: issue-authoring
-description: "Draft or refine tracker issues for bugs, features, and engineering tasks. Use when turning findings into tickets, defining ticket acceptance criteria, or splitting work into independently deliverable issues and milestones in Linear, GitHub, or other trackers. Not for implementing the work or writing PR descriptions."
+description: "Draft or refine tracker issues for bugs, features, spikes, and engineering tasks. Use when turning findings into tickets, defining ticket acceptance criteria, or splitting work into independently deliverable issues and milestones in Linear, GitHub, or other trackers. Skip implementing the work, design docs, and PR descriptions."
 ---
 
 # Issue authoring
@@ -13,8 +13,9 @@ unless the user requests otherwise or a project requires a specific format.
 
 Start from the supplied context. Investigate gaps that affect scope, expected
 behavior, dependencies, or how completion can be verified. Use relevant code,
-documentation, existing issues, or external sources as needed; stop when the
-work is clear enough to describe.
+documentation, existing issues and comment threads, downstream consumers for
+shared contracts, or external sources as needed; stop when the work is clear
+enough to describe.
 
 For bugs, establish observed behavior, expected behavior, and reproduction
 details where available. Keep suspected causes separate from verified facts.
@@ -26,8 +27,10 @@ change the work; leave routine implementation choices to the implementer.
 
 Use an action-oriented title. For a change to existing behavior, name the
 workflow and explain what happens now, what should change, and why. For a new
-capability, start with who needs it and what they need to do. For operational
-work, name the affected population and intended outcome.
+capability, start with who needs it, what exists or is missing today, and what
+they need to do. For a spike or investigation, state the question to answer,
+constraints, and what ends the spike. For operational work, name the affected
+population and intended outcome.
 
 Put essential context before implementation details or links. A short paragraph
 is often enough. Use headings or bullets when they help separate distinct
@@ -42,8 +45,9 @@ recommendations from agreed requirements. Brevity must not hide a material risk.
 Use plain language and active verbs. Avoid decorative formatting and sentences
 that merely introduce or summarize the surrounding text.
 
-Use established context and read existing material before changing it. Preserve
-useful decisions and links. Link shared context rather than copying it into
+When refining an existing ticket, preserve useful decisions, links, and its
+problem and completion brief—record outcomes in a comment or linked doc rather
+than overwriting the brief. Link shared context rather than copying it into
 every ticket, while keeping each ticket's requested change understandable.
 
 ## Split and link the work
